@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Burnout Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-box">
+                <i data-lucide="brain"></i>
+            </div>
+            <div class="header-text">
+                <h1>Brain Burnout Dashboard</h1>
+                <p>Monitor and manage your mental wellness</p>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <div class="col-main">
+                <section class="card burnout-score-card">
+                    <p class="label">Current Burnout Level</p>
+                    <div class="score-display">
+                        <span class="score-big">3.6</span>
+                        <span class="score-total">/10</span>
+                        <span class="badge">Medium Risk</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 36%;"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Low</span>
+                        <span>Medium</span>
+                        <span>High</span>
+                    </div>
+                </section>
+
+                <section class="card trend-card">
+                    <h3>7-Day Burnout Trend</h3>
+                    <div class="chart-container" style="height: 300px; position: relative;">
+                        <canvas id="burnoutChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="card suggestions-card">
+                    <div class="section-title">
+                        <i data-lucide="lightbulb" class="purple-icon"></i>
+                        <h3>Personalized Suggestions</h3>
+                    </div>
+                    <div class="suggestion-item">
+                        <i data-lucide="coffee" class="yellow-icon"></i>
+                        <div>
+                            <h4>Take Regular Breaks</h4>
+                            <p>Schedule 10-minute breaks every hour</p>
+                        </div>
+                    </div>
+                    <div class="suggestion-item">
+                        <i data-lucide="moon" class="yellow-icon"></i>
+                        <div>
+                            <h4>Improve Sleep</h4>
+                            <p>Aim for 7-8 hours of quality sleep</p>
+                        </div>
+                    </div>
+                    <div class="suggestion-item">
+                        <i data-lucide="dumbbell" class="yellow-icon"></i>
+                        <div>
+                            <h4>Light Exercise</h4>
+                            <p>Add 20 minutes of daily physical activity</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-side">
+                <section class="card factors-card">
+                    <h3>Contributing Factors</h3>
+                    <div class="factor">
+                        <div class="factor-info">
+                            <span><i data-lucide="activity" class="red-icon"></i> Stress Level</span>
+                            <span class="factor-val">5 / 10</span>
+                        </div>
+                        <div class="bar-bg"><div class="bar-fill red" style="width: 50%;"></div></div>
+                    </div>
+                    <div class="factor">
+                        <div class="factor-info">
+                            <span><i data-lucide="moon" class="blue-icon"></i> Sleep Quality</span>
+                            <span class="factor-val">6.5 hrs</span>
+                        </div>
+                        <div class="bar-bg"><div class="bar-fill blue" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="factor">
+                        <div class="factor-info">
+                            <span><i data-lucide="monitor" class="purple-icon"></i> Screen Time</span>
+                            <span class="factor-val">8 hrs/day</span>
+                        </div>
+                        <div class="bar-bg"><div class="bar-fill purple" style="width: 80%;"></div></div>
+                    </div>
+                    
+                    <div class="insight-box">
+                        <small>INSIGHT</small>
+                        <p>Your metrics look balanced. Keep up the good work!</p>
+                    </div>
+                </section>
+
+                <section class="card input-card">
+                    <h3>Daily Input</h3>
+                    <div class="input-group">
+                        <div class="input-header">
+                            <span>Stress Level</span>
+                            <span class="input-val">5/10</span>
+                        </div>
+                        <input type="range" min="0" max="10" value="5" class="slider">
+                        <div class="slider-labels">
+                            <span>Relaxed</span>
+                            <span>Very Stressed</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-header">
+                            <span>Sleep Hours</span>
+                            <span class="input-val">6.5 hrs</span>
+                        </div>
+                        <input type="range" min="0" max="12" value="6.5" class="slider">
+                    </div>
+                    
+                    <div class="activity-input">
+                        <p>Physical Activity Today</p>
+                        <div class="btn-group">
+                            <button class="btn-yes"><i data-lucide="activity"></i> Yes</button>
+                            <button class="btn-no">No Activity</button>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <p><strong>Tip:</strong> Adjust your daily inputs to see how they affect your burnout score.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <footer>
+            This dashboard is for educational purposes. Seek professional help if experiencing severe burnout.
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
